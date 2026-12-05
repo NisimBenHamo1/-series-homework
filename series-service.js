@@ -56,9 +56,51 @@ function sortByStartYear(series)
     return copy.sort((a, b) => a.startYear - b.startYear);
 }
 
+function renameSeries(series, id, newTitle)
+{
+    return series.map(show =>
+        show.id === id
+            ? { ...show, title: newTitle }
+            : show
+    );
+}
 
+function addSeason(series, showId, season) 
+{
+    return series.map(show => 
+    {
+        if (show.id === showId) 
+        {
+            return {
+                ...show,
+                seasons: [...show.seasons, season]
+            };
+        }
+        return show;
+    });
+}
+
+function addEpisode(series, showId, seasonNumber, episode) {
+    return series.map(show => {
+        if (show.id === showId) {
+            return {
+                ...show,
+                seasons: show.seasons.map(season => {
+                    if (season.number === seasonNumber) {
+                        return {
+                            ...season,
+                            episodes: [...season.episodes, episode]
+                        };
+                    }
+                    return season;
+                })
+            };
+        }
+        return show;
+    });
+}
 
 export 
 {
-    getEpisodeTitle, getLastSeasonNumber, getNextSeasonYear, getById, getSeasonsCount, hasTopEpisode, getCreatorsFrom, sortByStartYear
+    getEpisodeTitle, getLastSeasonNumber, getNextSeasonYear, getById, getSeasonsCount, hasTopEpisode, getCreatorsFrom, sortByStartYear, renameSeries, addSeason, addEpisode
 };
